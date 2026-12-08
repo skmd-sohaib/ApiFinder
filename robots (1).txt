@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theapifinder.vercel.app/sitemap.xml
