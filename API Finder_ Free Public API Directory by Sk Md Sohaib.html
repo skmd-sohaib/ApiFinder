@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API Finder: Free Public API Directory by Sk Md Sohaib</title>
+<meta name="claude:search" content="A Gen Z styled directory of free public APIs for developers. Search by name, filter by category and by whether a key is needed, save favorites and copy links. Works like an installable mobile web app; also known as an API explorer or free API list, inspired by the public-apis GitHub list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17112b">
+<meta name="description" content="API Finder is a free directory of 100+ public APIs for developers: weather, music, games, crypto, food, space and more. Filter by no key, API key or OAuth, save favorites and start building. Created by Sk Md Sohaib.">
+<meta name="keywords" content="API Finder, API Finder by Sk Md Sohaib, free public APIs, public API list, free APIs for developers, no API key APIs, REST API directory, API explorer, public-apis, Sk Md Sohaib">
+<meta name="author" content="Sk Md Sohaib">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="author" href="https://skmdsohaib.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="API Finder: free APIs for developers">
+<meta property="og:description" content="Search and filter 100+ free public APIs. No key needed filter, saved favorites, installable on your phone. Created by Sk Md Sohaib.">
+<meta property="og:site_name" content="API Finder">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="API Finder: free APIs for developers">
+<meta name="twitter:description" content="Search and filter 100+ free public APIs. Created by Sk Md Sohaib.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"API Finder","alternateName":["API Finder by Sk Md Sohaib"],"description":"A searchable directory of free public APIs for developers, with filters for categories and key requirements.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sk Md Sohaib","url":"https://skmdsohaib.vercel.app/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a public API?","acceptedAnswer":{"@type":"Answer","text":"A public API is a web interface that lets your app request data or services, such as weather or jokes, over HTTP. Many are free to use."}},{"@type":"Question","name":"Which free APIs need no API key?","acceptedAnswer":{"@type":"Answer","text":"Use the No key filter to see APIs like Open-Meteo, PokeAPI, JSONPlaceholder and Dog CEO that you can call right away."}},{"@type":"Question","name":"Is this the full public-apis list?","acceptedAnswer":{"@type":"Answer","text":"It loads the live public-apis list when it can reach GitHub, and falls back to a built-in starter set of about 100 APIs. Check each API's docs for current limits and terms."}}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9e1ff;--ink:#17112b;--on:#17112b;--surf:#fff;--mute:#5a4f7a;--dot:rgba(23,17,43,.16);--pink:#ff4fa3;--lime:#c6ff3d;--sky:#5ce1ff;--org:#ff8a3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f2b;--ink:#f4efff;--surf:#231a47;--mute:#b3a8d6;--dot:rgba(244,239,255,.12)}}
+:root[data-theme="dark"]{--bg:#150f2b;--ink:#f4efff;--surf:#231a47;--mute:#b3a8d6;--dot:rgba(244,239,255,.12)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.2px) 0 0/22px 22px;font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+.hero{position:relative;max-width:760px;margin:0 auto;padding:28px 16px 8px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+h1{font:800 clamp(42px,12vw,80px)/.98 "Bricolage Grotesque",system-ui,sans-serif;margin:18px 0 12px;letter-spacing:-.03em}
+h1 span{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--i)*90ms)}
+h2{font:800 28px "Bricolage Grotesque",system-ui,sans-serif;margin:36px 0 12px}
+.sub{color:var(--mute);margin:0 0 8px;max-width:50ch;font-size:17px}
+.badge{display:inline-block;background:var(--lime);color:var(--on);border:3px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:600;text-decoration:none;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
+.stk{position:absolute;font-size:34px;animation:fl 4s ease-in-out infinite}
+.s1{right:14px;top:34px}.s2{right:64px;top:128px;animation-delay:-1.3s}.s3{right:8px;top:200px;animation-delay:-2.4s}
+.marq{overflow:hidden;background:var(--pink);color:var(--on);border-block:3px solid var(--ink);margin:18px 0 0;font:800 20px "Bricolage Grotesque",system-ui,sans-serif;transform:rotate(-1deg)}
+.marq div{display:flex;width:max-content;gap:28px;padding:8px 0;animation:mq 28s linear infinite}
+input[type=search]{width:100%;font:inherit;padding:14px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--surf);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:box-shadow .15s,transform .15s}
+input[type=search]:focus{outline:none;box-shadow:5px 5px 0 var(--pink),0 0 0 3px var(--ink);transform:translate(-1px,-1px)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.chip,.seg button{border:2px solid var(--ink);background:var(--surf);padding:6px 14px;border-radius:99px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.chip:hover,.seg button:hover{transform:translate(-1px,-1px) rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
+.chip:active,.seg button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--pink);color:var(--on)}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--on)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.meta{color:var(--mute);font-size:14px;margin:8px 0 14px}
+ul{list-style:none;margin:0;padding:0}
+li{background:var(--surf);border:3px solid var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink);animation:rise .4s both;transition:transform .15s,box-shadow .15s}
+li:nth-child(2){animation-delay:.05s}li:nth-child(3){animation-delay:.1s}li:nth-child(4){animation-delay:.15s}li:nth-child(n+5){animation-delay:.2s}
+li:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.name{font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+.tag{font-size:13px;font-weight:600;color:var(--on);background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;transform:rotate(2deg)}
+li[data-a=apiKey] .tag{background:var(--org)}li[data-a=OAuth] .tag{background:var(--sky)}
+.desc{margin:4px 0 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts a,.acts button{font-size:14px;font-weight:600;padding:6px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--surf);text-decoration:none;color:var(--ink);transition:transform .12s}
+.acts a{background:var(--ink);color:var(--bg)}
+.acts a:hover,.acts button:hover{transform:rotate(-2deg) scale(1.05)}
+.acts button[aria-pressed=true]{background:var(--pink);color:var(--on)}
+.host{font-size:13px;color:var(--mute)}
+.empty{padding:24px;border:3px dashed var(--ink);border-radius:16px;background:var(--surf)}
+details{background:var(--surf);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ink)}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--mute)}
+footer{text-align:center;padding:28px 16px 40px;border-top:3px solid var(--ink);background:var(--lime);color:var(--on);font-weight:600}
+footer a{color:var(--on)}
+footer small{display:block;font-weight:400;margin-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotate(-10deg) scale(.5)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-14px) rotate(12deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sky);filter:blur(60px);opacity:.55;left:-50px;top:50px;z-index:-1;animation:fl 7s ease-in-out infinite}
+.big{display:inline-block;margin:6px 0 0;background:var(--surf);border:3px solid var(--ink);border-radius:12px;padding:4px 14px;box-shadow:3px 3px 0 var(--ink);font-weight:600;transform:rotate(1.5deg)}
+.big b{font:800 26px "Bricolage Grotesque",system-ui,sans-serif;color:var(--pink)}
+.more{display:block;margin:6px auto 0;font-weight:600;padding:10px 22px;border:3px solid var(--ink);border-radius:99px;background:var(--lime);color:var(--on);box-shadow:4px 4px 0 var(--ink)}
+.more:active{transform:translate(3px,3px);box-shadow:none}
+.cf{position:fixed;z-index:9;pointer-events:none;font-size:22px;animation:cf .85s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(360deg) scale(.6);opacity:0}}
+.logo{display:flex;align-items:center;gap:8px;margin:0 0 16px;font:800 24px "Bricolage Grotesque",system-ui,sans-serif}
+.logo span{background:var(--ink);color:var(--lime);padding:0 8px;border-radius:8px;font-family:monospace}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="logo"><span aria-hidden="true">{ }</span> API Finder</div>
+<a class="badge" href="https://skmdsohaib.vercel.app/" target="_blank" rel="author noopener">Created by Sk Md Sohaib</a>
+<h1><span style="--i:1">Find</span> <span style="--i:2">free</span> <span style="--i:3">public</span> <span style="--i:4">APIs</span> <span style="--i:5">fast.</span></h1>
+<p class="sub">A free directory of public APIs for developers: weather, music, games, crypto, food, space and more. Filter by key requirement, save your favorites, start building.</p>
+<p class="big"><b id="n">100</b> APIs and counting</p>
+<span class="stk s1" aria-hidden="true">⚡</span><span class="stk s2" aria-hidden="true">🔥</span><span class="stk s3" aria-hidden="true">✨</span>
+</header>
+<div class="marq" aria-hidden="true"><div><span>Weather ✦ Music ✦ Games ✦ Crypto ✦ Food ✦ Space ✦ Anime ✦ Books ✦ Security ✦ News ✦ Art ✦ Dev tools ✦</span><span>Weather ✦ Music ✦ Games ✦ Crypto ✦ Food ✦ Space ✦ Anime ✦ Books ✦ Security ✦ News ✦ Art ✦ Dev tools ✦</span></div></div>
+<main>
+<noscript><p class="empty">Turn on JavaScript to browse the API list.</p></noscript>
+<input id="q" type="search" placeholder="Search by name or what it does" aria-label="Search APIs" autocomplete="off">
+<div class="row">
+<div class="seg" id="auth" role="group" aria-label="Key requirement"></div>
+<div class="seg"><button id="fav" aria-pressed="false">Saved (0)</button></div>
+</div>
+<div class="chips" id="cats" role="group" aria-label="Categories"></div>
+<div class="meta" id="count" aria-live="polite"></div>
+<ul id="list"></ul>
+<section aria-labelledby="faq"><h2 id="faq">Public API questions</h2>
+<details><summary>What is a public API?</summary><p>A public API is a web interface that lets your app request data or services, such as weather or jokes, over HTTP. Many are free to use.</p></details>
+<details><summary>Which free APIs need no API key?</summary><p>Use the No key filter to see APIs like Open-Meteo, PokéAPI, JSONPlaceholder and Dog CEO that you can call right away.</p></details>
+<details><summary>Is this the full public-apis list?</summary><p>It loads the live public-apis list when it can reach GitHub, and falls back to a built-in starter set of about 100 APIs. Check each API’s docs for current limits and terms.</p></details>
+</section>
+</main>
+<footer>Made with ❤️ by <a href="https://skmdsohaib.vercel.app/" target="_blank" rel="author noopener">Sk Md Sohaib</a><small>Inspired by the public-apis project on GitHub</small></footer>
+<script>
+// Format: "Name|What it does|auth|url" — auth is empty for no key, apiKey, or OAuth
+const D={
+"Animals":["Dog CEO|Random dog images||https://dog.ceo/dog-api/","Cat Facts|Daily cat facts||https://alexwohlbruch.github.io/cat-facts/","RandomFox|Random fox photos||https://randomfox.ca/floof/"],
+"Anime":["Jikan|Unofficial MyAnimeList data||https://jikan.moe/","Waifu.pics|Anime images||https://waifu.pics/docs","AniList|Anime and manga database|OAuth|https://anilist.gitbook.io/anilist-apiv2-docs/"],
+"Books":["Open Library|Books, covers, authors||https://openlibrary.org/developers/api","Gutendex|Project Gutenberg books||https://gutendex.com/","PoetryDB|Poems by author or title||https://poetrydb.org/index.html","Google Books|Book search and metadata|OAuth|https://developers.google.com/books/"],
+"Crypto & Finance":["CoinGecko|Crypto prices and market data||https://www.coingecko.com/api/documentations/v3","Coinpaprika|Crypto market data||https://api.coinpaprika.com/","Frankfurter|Currency exchange rates||https://www.frankfurter.app/docs","Alpha Vantage|Stocks and forex|apiKey|https://www.alphavantage.co/documentation/"],
+"Development":["GitHub|Repos, users, issues|OAuth|https://docs.github.com/en/rest","JSONPlaceholder|Fake REST API for testing||https://jsonplaceholder.typicode.com/","httpbin|Inspect HTTP requests||https://httpbin.org/","Random User|Random user profiles||https://randomuser.me/","ipify|Your public IP address||https://www.ipify.org/","QR Server|Generate QR codes||https://goqr.me/api/"],
+"Food & Drink":["TheMealDB|Recipes and meals||https://www.themealdb.com/api.php","TheCocktailDB|Cocktail recipes||https://www.thecocktaildb.com/api.php","Open Food Facts|Packaged food data||https://world.openfoodfacts.org/data","Open Brewery DB|Breweries worldwide||https://www.openbrewerydb.org/","Spoonacular|Recipes and nutrition|apiKey|https://spoonacular.com/food-api"],
+"Games & Comics":["PokéAPI|Pokémon data||https://pokeapi.co/","Rick and Morty|Characters and episodes||https://rickandmortyapi.com/","Open Trivia DB|Trivia questions||https://opentdb.com/api_config.php","Deck of Cards|Shuffle and draw cards||https://deckofcardsapi.com/","D&D 5e|Rules and monsters||https://www.dnd5eapi.co/","xkcd|Comic metadata||https://xkcd.com/json.html","SWAPI|Star Wars data||https://swapi.dev/"],
+"Geocoding":["Nominatim|OpenStreetMap geocoding||https://nominatim.org/release-docs/latest/api/Search/","Zippopotam.us|Postal code lookup||https://www.zippopotam.us/","REST Countries|Country data||https://restcountries.com/","Postcodes.io|UK postcodes||https://postcodes.io/","IPinfo|IP geolocation|apiKey|https://ipinfo.io/developers"],
+"Government & Health":["Nager.Date|Public holidays||https://date.nager.at/Api","USAspending|US federal spending||https://api.usaspending.gov/","Open Disease|Disease statistics||https://disease.sh/","openFDA|FDA drug and device data||https://open.fda.gov/apis/"],
+"Humor":["JokeAPI|Customizable jokes||https://v2.jokeapi.dev/","icanhazdadjoke|Dad jokes||https://icanhazdadjoke.com/api","Official Joke API|Random jokes||https://github.com/15Dkatz/official_joke_api"],
+"Music":["Deezer|Music catalog||https://developers.deezer.com/api","MusicBrainz|Music metadata||https://musicbrainz.org/doc/MusicBrainz_API","iTunes Search|Apple media search||https://performance-partners.apple.com/search-api","Lyrics.ovh|Song lyrics||https://lyricsovh.docs.apiary.io/","Spotify|Catalog and playback|OAuth|https://developer.spotify.com/documentation/web-api/"],
+"News":["Hacker News|Tech news and comments||https://github.com/HackerNews/API","Spaceflight News|Space news||https://api.spaceflightnewsapi.net/v4/docs/","NewsAPI|Headlines from many sources|apiKey|https://newsapi.org/","The Guardian|Guardian articles|apiKey|https://open-platform.theguardian.com/"],
+"Open Data & Words":["Wikipedia|Articles and summaries||https://www.mediawiki.org/wiki/API:Main_page","Wikidata|Structured knowledge||https://www.wikidata.org/wiki/Wikidata:Data_access","World Bank|Country indicators||https://datahelpdesk.worldbank.org/knowledgebase/topics/125589","Datamuse|Word-finding queries||https://www.datamuse.com/api/","Free Dictionary|Word definitions||https://dictionaryapi.dev/"],
+"Photos & Art":["Lorem Picsum|Placeholder images||https://picsum.photos/","Art Institute of Chicago|Artwork collection||https://api.artic.edu/docs/","The Met|Museum collection||https://metmuseum.github.io/","Cleveland Museum of Art|Open access art||https://openaccess-api.clevelandart.org/","Unsplash|Free photos|OAuth|https://unsplash.com/developers","Pexels|Free photos and video|apiKey|https://www.pexels.com/api/"],
+"Science & Weather":["Open-Meteo|Forecasts, no key needed||https://open-meteo.com/en/docs","wttr.in|Weather in the terminal||https://github.com/chubin/wttr.in","USGS Earthquakes|Quake feeds and search||https://earthquake.usgs.gov/fdsnws/event/1/","arXiv|Research paper search||https://arxiv.org/help/api/","Launch Library 2|Rocket launches||https://thespacedevs.com/llapi","Newton|Symbolic math||https://newton.vercel.app/","NASA|APOD and Mars photos|apiKey|https://api.nasa.gov/","OpenWeatherMap|Current and forecast weather|apiKey|https://openweathermap.org/api"],
+"Security":["Pwned Passwords|Check leaked passwords||https://haveibeenpwned.com/API/v3#PwnedPasswords","Have I Been Pwned|Breach lookups|apiKey|https://haveibeenpwned.com/API/v3","VirusTotal|File and URL scanning|apiKey|https://docs.virustotal.com/reference/overview"],
+"Social":["Reddit|Posts and comments|OAuth|https://www.reddit.com/dev/api","Discord|Bots and servers|OAuth|https://discord.com/developers/docs/intro","Giphy|GIF search|apiKey|https://developers.giphy.com/docs/","Telegram Bot|Build Telegram bots|apiKey|https://core.telegram.org/bots/api"],
+"Transport & Video":["OpenSky|Live flight tracking||https://opensky-network.org/apidoc/","TVMaze|TV show data||https://www.tvmaze.com/api","Studio Ghibli|Ghibli films and people||https://ghibliapi.vercel.app/","Open Charge Map|EV charging stations|apiKey|https://openchargemap.org/site/develop/api","TMDB|Movies and TV|apiKey|https://www.themoviedb.org/documentation/api","OMDb|Movie details|apiKey|https://www.omdbapi.com/"]
+};
+let ALL=Object.entries(D).flatMap(([c,a])=>a.map(s=>{const[n,d,au,u]=s.split("|");return{n,d,au,u,c}}));
+const AUTHS=[["","Any key"],["none","No key"],["apiKey","API key"],["OAuth","OAuth"]];
+const st={q:"",cat:"",auth:"",fav:false,saved:new Set(),lim:60};
+try{st.saved=new Set(JSON.parse(localStorage.getItem("apif")||"[]"))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("apif",JSON.stringify([...st.saved]))}catch(e){}};
+const host=u=>new URL(u).hostname.replace(/^www\./,"");
+function mk(p,v,txt,on){const b=document.createElement("button");b.textContent=txt;b.setAttribute("aria-pressed",st[p]===v);b.onclick=()=>{st[p]=v;st.lim=60;render()};return b}
+function render(){
+ $("auth").replaceChildren(...AUTHS.map(([v,t])=>mk("auth",v,t)));
+ $("cats").replaceChildren(...[["","All"],...[...new Set(ALL.map(a=>a.c))].map(c=>[c,c])].map(([v,t])=>{const b=mk("cat",v,t);b.className="chip";return b}));
+ const f=$("fav");f.textContent="Saved ("+st.saved.size+")";f.setAttribute("aria-pressed",st.fav);
+ const q=st.q.toLowerCase();
+ const r=ALL.filter(a=>(!st.cat||a.c===st.cat)&&(!st.fav||st.saved.has(a.n))&&(st.auth===""||(st.auth==="none"?!a.au:a.au===st.auth))&&(!q||(a.n+" "+a.d+" "+a.c).toLowerCase().includes(q)));
+ $("count").textContent=r.length+" of "+ALL.length+" APIs";
+ const ul=$("list");ul.replaceChildren();
+ if(!r.length){const d=document.createElement("div");d.className="empty";d.textContent=st.fav&&!st.saved.size?"Nothing saved yet. Tap Save on any API to keep it here.":"No APIs match. Try a shorter search or clear a filter.";ul.append(d);return}
+ r.slice(0,st.lim).forEach(a=>{
+  const li=document.createElement("li");li.dataset.a=a.au||"none";
+  const top=document.createElement("div");top.className="top";
+  const n=document.createElement("span");n.className="name";n.textContent=a.n;
+  const t=document.createElement("span");t.className="tag";t.textContent=(a.au==="apiKey"?"API key":a.au||"No key")+" · "+a.c+(a.co==="Yes"?" · CORS":"");
+  top.append(n,t);
+  const d=document.createElement("div");d.className="desc";d.textContent=a.d;
+  const x=document.createElement("div");x.className="acts";
+  const o=document.createElement("a");o.href=a.u;o.target="_blank";o.rel="noopener noreferrer";o.textContent="Open docs";
+  const c=document.createElement("button");c.textContent="Copy link";
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(a.u);c.textContent="Copied"}catch(e){c.textContent="Copy failed"}setTimeout(()=>c.textContent="Copy link",1400)};
+  const s=document.createElement("button");const on=st.saved.has(a.n);s.textContent=on?"Saved":"Save";s.setAttribute("aria-pressed",on);
+  s.onclick=()=>{if(on)st.saved.delete(a.n);else{st.saved.add(a.n);burst(s)}save();render()};
+  const h=document.createElement("span");h.className="host";h.textContent=host(a.u);
+  x.append(o,c,s,h);li.append(top,d,x);ul.append(li)});
+ if(r.length>st.lim){const m=document.createElement("button");m.className="more";m.textContent="Show more ("+(r.length-st.lim)+" left)";m.onclick=()=>{st.lim+=60;render()};ul.append(m)}
+}
+$("q").oninput=e=>{st.q=e.target.value;st.lim=60;render()};
+$("fav").onclick=()=>{st.fav=!st.fav;st.lim=60;render()};
+try{
+ const ic="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#17112b"/><text x="256" y="330" font-size="220" text-anchor="middle" fill="#c6ff3d" font-family="monospace">{ }</text></svg>');
+ const m={name:"API Finder",short_name:"API Finder",display:"standalone",background_color:"#e9e1ff",theme_color:"#17112b",icons:[{src:ic,sizes:"any",type:"image/svg+xml",purpose:"any"}]};
+ const l=document.createElement("link");l.rel="manifest";l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));document.head.append(l);
+}catch(e){}
+function countUp(el,to){const t0=performance.now();(function f(t){const k=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+function burst(el){const b=el.getBoundingClientRect();["✨","🔥","💖","⚡","⭐","🎉"].forEach((e,i)=>{const c=document.createElement("span");c.className="cf";c.textContent=e;c.style.left=b.left+b.width/2+"px";c.style.top=b.top+"px";c.style.setProperty("--dx",Math.cos(i*1.05)*70+"px");c.style.setProperty("--dy",Math.sin(i*1.05)*-70-20+"px");document.body.append(c);setTimeout(()=>c.remove(),900)})}
+render();countUp($("n"),ALL.length);
+// Loads the full public-apis list live when the page is hosted where GitHub is reachable; otherwise the built-in snapshot stays.
+fetch("https://raw.githubusercontent.com/public-apis/public-apis/master/README.md").then(x=>x.ok?x.text():Promise.reject()).then(t=>{
+ let c="";const out=[];
+ t.split("\n").forEach(l=>{const h=l.match(/^### (.+)/);if(h){c=h[1].trim();return}
+  const m=l.match(/^\| \[([^\]]+)\]\(([^)]+)\) \| (.*?) \| `?([^`|]*?)`? \| (\w+) \| (\w+) \|/);
+  if(m&&c)out.push({n:m[1],u:m[2],d:m[3],au:m[4]==="No"?"":m[4]==="OAuth"?"OAuth":"apiKey",co:m[6],c})});
+ if(out.length>200){ALL=out;st.cat="";render();countUp($("n"),ALL.length)}
+}).catch(()=>{});
+</script>
+</body>
+</html>
