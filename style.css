@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+:root{--bg:#e9e1ff;--ink:#17112b;--surf:#fff;--mute:#5a4f7a;--lime:#c6ff3d;--pink:#ff4fa3;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#150f2b;--ink:#f4efff;--surf:#231a47;--mute:#b3a8d6}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif}
+.nav{display:flex;gap:10px;flex-wrap:wrap;max-width:760px;margin:0 auto;padding:16px 16px 4px}
+.nav a{font-weight:600;text-decoration:none;color:var(--ink);background:var(--surf);border:3px solid var(--ink);border-radius:99px;padding:5px 14px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.nav a:hover{transform:translate(-1px,-1px) rotate(-2deg);box-shadow:5px 5px 0 var(--ink);background:var(--lime);color:#17112b}
+.nav a:active{transform:translate(3px,3px);box-shadow:none}
+.nav a[aria-current=page]{background:var(--pink);color:#17112b}
+@media(prefers-reduced-motion:reduce){.nav a{transition:none}}
+main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+h1{font:800 clamp(34px,9vw,56px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:12px 0}
+h2{font:800 26px "Bricolage Grotesque",system-ui,sans-serif;margin:32px 0 8px}
+a{color:var(--ink)}p,li{max-width:68ch}.mute{color:var(--mute)}
+article,form{background:var(--surf);border:3px solid var(--ink);border-radius:16px;padding:8px 20px 20px;box-shadow:5px 5px 0 var(--ink);margin:20px 0}
+pre{background:var(--ink);color:var(--bg);padding:14px;border-radius:10px;overflow-x:auto;font-size:14px}
+label{display:block;font-weight:600;margin-top:14px}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;margin-top:16px;padding:10px 22px;border:3px solid var(--ink);border-radius:99px;background:var(--lime);color:#17112b;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+footer{text-align:center;padding:24px 16px 36px;border-top:3px solid var(--ink);background:var(--lime);color:#17112b;font-weight:600}
+footer a{color:#17112b}footer small{display:block;font-weight:400;margin-top:4px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
