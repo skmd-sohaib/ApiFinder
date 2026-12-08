@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Contact | API Finder</title>
+<meta name="description" content="Contact the API Finder team to report a broken link, suggest an API or ask a question.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow"><meta name="author" content="Sk Md Sohaib">
+<link rel="canonical" href="https://your-domain.com/contact.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- Paste your Google AdSense code snippet here -->
+</head><body><nav class="nav" aria-label="Main"><a href="index.html">API Finder</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav><main><h1>Contact us</h1><p>Report a broken link, suggest an API, or ask a question. We read every message and reply by email, usually within a few days.</p>
+<p>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+<form id="f"><label for="n">Your name</label><input id="n" required autocomplete="name">
+<label for="e">Your email</label><input id="e" type="email" required autocomplete="email">
+<label for="m">Message</label><textarea id="m" rows="5" required></textarea>
+<button type="submit">Open in my email app</button><p class="mute">This opens your email app with your message ready to send. We do not store what you type here.</p></form>
+<script>document.getElementById("f").onsubmit=function(x){x.preventDefault();var b="From: "+n.value+" ("+e.value+")%0D%0A%0D%0A"+encodeURIComponent(m.value);location.href="mailto:your-email@example.com?subject="+encodeURIComponent("API Finder message")+"&body="+b}</script></main><footer>Made with ❤️ by <a href="https://skmdsohaib.vercel.app/" rel="author">Sk Md Sohaib</a><small><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></small><small>© 2026 API Finder</small></footer></body></html>
